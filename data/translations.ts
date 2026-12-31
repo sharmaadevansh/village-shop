@@ -223,6 +223,36 @@ export const uiCopy = {
       heading: "प्रोडक्ट नहीं मिला",
       body: "शायद यह प्रोडक्ट अब उपलब्ध नहीं है।",
       backHome: "होम पर वापस जाएं"
+    },
+    assistant: {
+      triggerLabel: "बोलकर पूछें",
+      triggerAria: "प्रोडक्ट सहायक और बोलकर खोज खोलें",
+      callout: "सही मॉडल ढूंढें · यहाँ बोलकर पूछें!",
+      dismissCallout: "सूचना हटाएं",
+      title: "दादा लाई सहायक",
+      subtitle: "बोलकर या लिखकर सही प्रोडक्ट ढूंढें",
+      closeAria: "सहायक बंद करें",
+      voiceOn: "आवाज़ चालू",
+      voiceOff: "आवाज़ बंद",
+      listenBtn: "सुनें",
+      stopBtn: "रोकें",
+      micStartAria: "बोलकर पूछें",
+      micStopAria: "सुनना बंद करें",
+      listeningHint: "सुन रहा हूँ... अब बोलें",
+      micDeniedHint: "माइक की अनुमति नहीं मिली — कृपया नीचे टाइप करें या सुझाव चुनें।",
+      inputPlaceholder: "जैसे: स्पेशल पलंग, हल्की खाट, 14 kg...",
+      inputAria: "प्रोडक्ट या जानकारी के बारे में पूछें",
+      sendAria: "भेजें",
+      viewDetails: "विवरण देखें",
+      whatsappBtn: "WhatsApp ↗",
+      welcome: "नमस्ते जी! मैं दादा लाई का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा, लड्डू गोपाल जी के झूले या शोरूम लोकेशन के बारे में लिखकर या माइक दबाकर पूछ सकते हैं।",
+      welcomeSpeech: "नमस्ते जी! मैं दादा लाई का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा या लड्डू गोपाल जी के झूले के बारे में बोलकर या लिखकर पूछ सकते हैं।",
+      quickChips: [
+        "स्पेशल पलंग दिखाओ",
+        "हल्की खाट या खटोला",
+        "लड्डू गोपाल जी का झूला",
+        "शोरूम लोकेशन और नंबर"
+      ]
     }
   },
   en: {
@@ -393,6 +423,36 @@ export const uiCopy = {
       heading: "Product Not Found",
       body: "This product may no longer be available.",
       backHome: "Back to Home"
+    },
+    assistant: {
+      triggerLabel: "Ask · Voice",
+      triggerAria: "Open voice and product assistant",
+      callout: "Find a model · Tap to speak!",
+      dismissCallout: "Dismiss hint",
+      title: "Dada Laai Assistant",
+      subtitle: "Ask by voice or text to find products",
+      closeAria: "Close assistant",
+      voiceOn: "Voice On",
+      voiceOff: "Voice Off",
+      listenBtn: "Listen",
+      stopBtn: "Stop",
+      micStartAria: "Ask by voice",
+      micStopAria: "Stop listening",
+      listeningHint: "Listening... please speak now",
+      micDeniedHint: "Microphone permission was denied — type your question or tap a suggestion below.",
+      inputPlaceholder: "e.g. special palang, steel khat, 14 kg...",
+      inputAria: "Ask about products or store details",
+      sendAria: "Send",
+      viewDetails: "View Details",
+      whatsappBtn: "WhatsApp ↗",
+      welcome: "Namaste! I am the Dada Laai product assistant. Ask by voice or text about palangs, khats, khatolas, pidas, Laddu Gopal Ji items, or showroom locations.",
+      welcomeSpeech: "Namaste! I am the Dada Laai product assistant. Ask by voice or text about our beds, khats, khatolas, or showroom locations.",
+      quickChips: [
+        "Show Special Palangs",
+        "Lightweight Khat or Khatola",
+        "Laddu Gopal Ji items",
+        "Showroom locations & phone"
+      ]
     }
   }
 } as const;
