@@ -1,14 +1,26 @@
 import type { Language } from "@/data/products";
 
+export const DEMO_DOMAIN = "https://chaupalkhat.example.com";
+
+export const DEMO_CONTACT = {
+  whatsappNumber: "919800000001",
+  primaryDisplay: "98000-00001",
+  primaryTel: "tel:+919800000001",
+  secondaryDisplay: "98000-00002",
+  secondaryTel: "tel:+919800000002"
+} as const;
+
+export const buildWhatsAppHref = (message: string) =>
+  `https://wa.me/${DEMO_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
 export const SOCIAL_LINKS = {
-  instagram: "https://www.instagram.com/dadalaai/",
-  facebook:
-    "https://www.facebook.com/people/Dada-Laai/61550481463796/?mibextid=wwXIfr&rdid=9o1j6CKGMJNd6Kvr&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AFDUKdD94%2F%3Fmibextid%3DwwXIfr",
-  youtube: "https://www.youtube.com/@DadaLaaiofficial"
+  instagram: "https://example.com/chaupal-khat-instagram",
+  facebook: "https://example.com/chaupal-khat-facebook",
+  youtube: "https://example.com/chaupal-khat-youtube"
 } as const;
 
 export type ShowroomLocation = {
-  id: "data-hisar" | "rohtak";
+  id: "north-demo" | "south-demo";
   lat: number;
   lng: number;
   phoneHref: string;
@@ -22,45 +34,43 @@ export type ShowroomLocation = {
 
 export const SHOWROOM_LOCATIONS: ShowroomLocation[] = [
   {
-    id: "data-hisar",
-    lat: 29.263542,
-    lng: 75.9986824,
-    phoneHref: "tel:+919992342590",
-    phoneDisplay: "99923-42590",
-    mapUrl:
-      "https://www.google.com/maps/place/Dadalaai/@29.263542,75.9986824,17z/data=!3m1!4b1!4m6!3m5!1s0x391223a32b367c59:0x806eb45cedb93df9!8m2!3d29.263542!4d75.9986824!16s%2Fg%2F11krmfpwyp?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
-    embedUrl: "https://maps.google.com/maps?q=29.263542,75.9986824&z=15&output=embed",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=29.263542,75.9986824",
-    name: { hi: "दादा लाई — डाटा", en: "Dada Laai — Data" },
-    region: { hi: "डाटा (हिसार), हरियाणा", en: "Data (Hisar), Haryana" }
+    id: "north-demo",
+    lat: 28.6139,
+    lng: 77.209,
+    phoneHref: DEMO_CONTACT.primaryTel,
+    phoneDisplay: DEMO_CONTACT.primaryDisplay,
+    mapUrl: "https://maps.google.com/?q=28.6139,77.2090",
+    embedUrl: "https://maps.google.com/maps?q=28.6139,77.2090&z=13&output=embed",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=28.6139,77.2090",
+    name: { hi: "चौपाल खाट — उत्तरी शाखा (डेमो)", en: "Chaupal Khat — North Branch (Demo)" },
+    region: { hi: "सेक्टर 12 रोड, मॉडल टाउन (डेमो शहर)", en: "Sector 12 Road, Model Town (Demo City)" }
   },
   {
-    id: "rohtak",
-    lat: 28.9122727,
-    lng: 76.5686224,
-    phoneHref: "tel:+918397819191",
-    phoneDisplay: "83978-19191",
-    mapUrl:
-      "https://www.google.com/maps/place/Dadalaai+Rohtak/@28.9122727,76.5660475,17z/data=!3m1!4b1!4m6!3m5!1s0x390d8522aca8b93b:0x832b7e8009aeaaf2!8m2!3d28.9122727!4d76.5686224!16s%2Fg%2F11vpqp06zt?entry=tts&g_ep=EgoyMDI1MTIwOS4wIPu8ASoASAFQAw%3D%3D&skid=bd2e52f1-62ed-4b30-95ea-4fb156738e31",
-    embedUrl: "https://maps.google.com/maps?q=28.9122727,76.5686224&z=15&output=embed",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=28.9122727,76.5686224",
-    name: { hi: "दादा लाई — रोहतक", en: "Dada Laai — Rohtak" },
-    region: { hi: "रोहतक, हरियाणा", en: "Rohtak, Haryana" }
+    id: "south-demo",
+    lat: 26.9124,
+    lng: 75.7873,
+    phoneHref: DEMO_CONTACT.secondaryTel,
+    phoneDisplay: DEMO_CONTACT.secondaryDisplay,
+    mapUrl: "https://maps.google.com/?q=26.9124,75.7873",
+    embedUrl: "https://maps.google.com/maps?q=26.9124,75.7873&z=13&output=embed",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=26.9124,75.7873",
+    name: { hi: "चौपाल खाट — दक्षिणी शाखा (डेमो)", en: "Chaupal Khat — South Branch (Demo)" },
+    region: { hi: "स्टेशन मार्केट, चौपाल चौक (डेमो टाउन)", en: "Station Market, Chaupal Chowk (Demo Town)" }
   }
 ];
 
 export const SITE_TITLES: Record<Language, string> = {
-  hi: "दादा लाई | स्पेशल पलंग, खाट, खटोले और पीढ़े",
-  en: "Dada Laai | Special Palang, Khat, Khatola & Pida"
+  hi: "चौपाल खाट घर | स्पेशल पलंग, खाट, खटोले और पीढ़े (डेमो)",
+  en: "Chaupal Khat Ghar | Special Palang, Khat, Khatola & Pida (Demo)"
 };
 
 export const uiCopy = {
   hi: {
     skipLink: "मुख्य सामग्री पर जाएं",
-    brandMark: "दादा",
-    brandName: "दादा लाई",
+    brandMark: "चौपाल",
+    brandName: "चौपाल खाट घर",
     brandTagline: "परंपरा और मजबूती",
-    brandAria: "दादा लाई होम",
+    brandAria: "चौपाल खाट घर होम",
     nav: {
       home: "होम",
       collections: "कलेक्शन",
@@ -70,29 +80,29 @@ export const uiCopy = {
     },
     headerCtaShort: "WhatsApp",
     headerCtaTail: " पर बात करें",
-    headerWhatsappMsg: "नमस्ते दादा लाई, मुझे आपके प्रोडक्ट्स की जानकारी चाहिए।",
+    headerWhatsappMsg: "नमस्ते चौपाल खाट घर, मुझे आपके डेमो प्रोडक्ट्स के बारे में जानकारी चाहिए।",
     floatingWhatsappAria: "WhatsApp पर संपर्क करें",
-    floatingWhatsappMsg: "नमस्ते दादा लाई, मुझे जानकारी चाहिए।",
+    floatingWhatsappMsg: "नमस्ते चौपाल खाट घर, मुझे जानकारी चाहिए।",
     menuOpen: "मेनू खोलें",
     menuClose: "मेनू बंद करें",
     langGroupAria: "भाषा चुनें",
     langShortHi: "हिं",
     langFullHi: "हिंदी",
     langEn: "EN",
-    callShort: "डाटा: 99923-42590",
-    callRohtakShort: "रोहतक: 83978-19191",
+    callShort: "उत्तरी शाखा: 98000-00001",
+    callBranch2Short: "दक्षिणी शाखा: 98000-00002",
     askWhatsapp: "WhatsApp पर पूछें ↗",
     hero: {
-      kicker: "गांव की पहचान, आज के अंदाज़ में",
-      titleLine1: "दादा के ज़माने की मजबूती,",
+      kicker: "गांव की पहचान, आधुनिक अंदाज़ में",
+      titleLine1: "देसी कारीगरी की मजबूती,",
       titleLine2: "आज के ज़माने का फ़ैशन।",
-      subtitle: "स्पेशल पलंग, खाट, खटोला, पीढ़ा और लड्डू गोपाल जी के झूले-खटोले — अपनी पसंद का मॉडल चुनें और सीधे बात करें।",
+      subtitle: "स्पेशल पलंग, खाट, खटोला, पीढ़ा और सजावटी झूले — अपनी पसंद का मॉडल चुनें और सीधे बात करें।",
       primaryCta: "कलेक्शन देखें",
       secondaryCta: "सीधे बात करें",
-      secondaryWhatsappMsg: "नमस्ते दादा लाई, मुझे प्रोडक्ट्स की जानकारी चाहिए।",
-      trust: "सही कीमत, उपलब्धता और ऑर्डर सहायता फोन पर",
-      imageAlt: "दादा लाई स्पेशल पलंग और खाट कलेक्शन",
-      stampTitle: "दादा लाई",
+      secondaryWhatsappMsg: "नमस्ते चौपाल खाट घर, मुझे प्रोडक्ट्स की जानकारी चाहिए।",
+      trust: "सही कीमत, साइज और ऑर्डर सहायता (डेमो शोकेस)",
+      imageAlt: "चौपाल खाट घर स्पेशल पलंग और खाट कलेक्शन",
+      stampTitle: "चौपाल",
       stampSub: "मजबूती और भरोसा",
       captionTitle: "घर की शान",
       captionSub: "आपकी पसंद का डिज़ाइन",
@@ -107,25 +117,25 @@ export const uiCopy = {
     quickStrip: [
       { num: "01", label: "स्पेशल पलंग", category: "स्पेशल पलंग" },
       { num: "02", label: "खाट और खटोला", category: "खाट और खटोला" },
-      { num: "03", label: "लड्डू गोपाल जी", category: "लड्डू गोपाल जी" },
+      { num: "03", label: "सजावटी व झूला", category: "सजावटी व झूला" },
       { num: "04", label: "पीढ़ा", category: "पीढ़ा" }
     ],
     intro: {
-      symbol: "दादा लाई",
+      symbol: "चौपाल",
       eyebrow: "राम राम जी 🙏",
-      heading: "आपका स्वागत है दादा लाई में",
-      body: "परंपरा से जुड़ा अंदाज़ और रोज़मर्रा के इस्तेमाल के लिए बने फर्नीचर मॉडल। अपनी ज़रूरत के हिसाब से प्रोडक्ट चुनें और सही जानकारी के लिए हमारी टीम से संपर्क करें।"
+      heading: "आपका स्वागत है चौपाल खाट घर में",
+      body: "परंपरा से जुड़ा अंदाज़ और रोज़मर्रा के इस्तेमाल के लिए बने हैंडक्राफ़्टेड फर्नीचर मॉडल। अपनी ज़रूरत के हिसाब से प्रोडक्ट चुनें और जानकारी के लिए डेमो संपर्क देखें।"
     },
     featured: {
       eyebrow: "लोकप्रिय पसंद",
-      heading: "दादा लाई के खास प्रोडक्ट",
+      heading: "खास चुनिंदा प्रोडक्ट",
       subtitle: "कुछ पसंदीदा मॉडल — पूरी जानकारी के लिए प्रोडक्ट खोलें।",
       link: "सभी प्रोडक्ट देखें ↗"
     },
     catalog: {
-      eyebrow: "दादा लाई कलेक्शन",
+      eyebrow: "हमारा कलेक्शन",
       heading: "अपनी पसंद का सामान चुनें",
-      subtitle: "हर मॉडल का साइज, वजन और मटेरियल एक जगह देखें।",
+      subtitle: "हर मॉडल की कीमत, साइज, वजन और मटेरियल एक जगह देखें।",
       searchPlaceholder: "प्रोडक्ट खोजें...",
       searchAria: "प्रोडक्ट खोजें",
       searchClearAria: "खोज साफ़ करें",
@@ -141,58 +151,61 @@ export const uiCopy = {
       liveCount: (count: number) => `${count} प्रोडक्ट दिख रहे हैं`,
       emptyMessage: "इस खोज में कोई प्रोडक्ट नहीं मिला। दूसरी कैटेगरी या नाम से खोजें।",
       resetButton: "सभी प्रोडक्ट दिखाएं",
-      note: "नोट: हर मॉडल का साइज और वजन प्रोडक्ट फोटो के अनुसार दिया गया है। मौजूदा कीमत, रंग और डिलीवरी की पुष्टि ऑर्डर से पहले फोन या WhatsApp पर करें।"
+      note: "नोट: यह एक पोर्टफोलियो डेमो वेबसाइट है। इसमें दिखाए गए प्रोडक्ट मूल्य, नंबर और लोकेशन केवल डिज़ाइन प्रस्तुति के लिए सैंपल डेटा हैं।"
     },
     card: {
       askPrice: "कीमत पूछें",
       enquire: "पूछताछ करें ↗",
       whatsappAria: (name: string) => `${name} के बारे में WhatsApp पर पूछें`,
-      whatsappMsg: (name: string) => `नमस्ते दादा लाई, मुझे "${name}" के बारे में जानकारी चाहिए।`
+      whatsappMsg: (name: string) => `नमस्ते चौपाल खाट घर, मुझे "${name}" के बारे में जानकारी चाहिए।`
     },
     why: {
-      eyebrow: "क्यों चुनें दादा लाई?",
+      eyebrow: "क्यों चुनें यह डिज़ाइन?",
       headingLine1: "खरीदने से पहले",
       headingLine2: "पूरी जानकारी पाएं।",
-      subtitle: "हम चाहते हैं कि आप सही मॉडल, साइज और बजट चुनें। इसलिए किसी भी प्रोडक्ट के बारे में सीधे बात कर सकते हैं।",
+      subtitle: "यह पोर्टफोलियो कॉन्सेप्ट दिखाता है कि ग्रामीण व स्थानीय व्यापार कैसे आसान हिंदी-प्रथम वेबसाइट से ग्राहक अनुभव बेहतर बना सकते हैं।",
       points: [
-        { num: "01", title: "मॉडल की साफ जानकारी", body: "मटेरियल, वजन और साइज जैसी जानकारी देखें।" },
-        { num: "02", title: "सीधी बातचीत", body: "फोन या WhatsApp पर सवाल पूछें।" },
-        { num: "03", title: "खरीद से पहले पुष्टि", body: "कीमत, वारंटी और डिलीवरी की जानकारी पहले लें।" }
+        { num: "01", title: "मॉडल की साफ जानकारी", body: "मटेरियल, वजन और साइज जैसी जानकारी अलग-अलग पढ़ें।" },
+        { num: "02", title: "सीधी बातचीत व आवाज़ सहायता", body: "फोन, WhatsApp या बोलकर प्रोडक्ट खोजें।" },
+        { num: "03", title: "मोबाइल-प्रथम अनुभव", body: "हर स्क्रीन साइज पर साफ और तेज़ लोड होने वाला लेआउट।" }
       ]
     },
     locations: {
-      eyebrow: "हमारी लोकेशन",
-      heading: "नज़दीकी दादा लाई शोरूम ढूंढें",
-      subtitle: "दोनों में से किसी भी मैप पर टैप करके सीधे Google Maps लोकेशन या रास्ता देखें।",
+      eyebrow: "डेमो लोकेशन",
+      heading: "नज़दीकी शोरूम ढूंढें (डेमो)",
+      subtitle: "किसी भी सैंपल मैप पर टैप करके रास्ता या GPS दूरी डिटेक्टर का डेमो देखें।",
       detectBtn: "मेरा नज़दीकी शोरूम पता करें",
       detectingBtn: "लोकेशन देखी जा रही है...",
       nearestBadge: "सबसे नज़दीक",
       distanceAway: (km: number) => `लगभग ${km} km दूर`,
       detectedMsg: (name: string, km: number) => `आपकी लोकेशन से सबसे नज़दीक: ${name} (लगभग ${km} km दूर)।`,
-      errorDenied: "लोकेशन अनुमति नहीं मिली — नीचे दोनों शोरूम के Google Maps दिए गए हैं।",
-      errorUnavailable: "इस डिवाइस/ब्राउज़र पर लोकेशन पता नहीं चल सकी — नीचे से शोरूम चुनें।",
+      errorDenied: "लोकेशन अनुमति नहीं मिली — नीचे दोनों डेमो शोरूम के मैप दिए गए हैं।",
+      errorUnavailable: "इस डिवाइस/ब्राउज़र पर लोकेशन पता नहीं चल सकी — नीचे से सैंपल शोरूम चुनें।",
       openMaps: "Google Maps खोलें ↗",
       directions: "रास्ता देखें ↗",
-      reviewTitle: "पहले से हमारे ग्राहक हैं? Google पर रिव्यू दें",
-      reviewSubtitle: "अपने नज़दीकी शोरूम के लिए अपना अनुभव साझा करें।",
-      reviewDataBtn: "डाटा (हिसार) रिव्यू ↗",
-      reviewRohtakBtn: "रोहतक रिव्यू ↗"
+      reviewTitle: "ग्राहक अनुभव सेक्शन (डेमो)",
+      reviewSubtitle: "असली वेबसाइट में यहाँ से सीधे Google Review लिंक खुलते हैं।",
+      reviewBranch1Btn: "उत्तरी शाखा मैप ↗",
+      reviewBranch2Btn: "दक्षिणी शाखा मैप ↗"
     },
     contact: {
-      eyebrow: "संपर्क करें",
+      eyebrow: "डेमो संपर्क",
       heading: "आपको कौन-सा मॉडल पसंद आया?",
-      subtitle: "प्रोडक्ट का नाम बताएं — हम आपको उसकी जानकारी देने में मदद करेंगे।",
-      dataBranch: "डाटा (हिसार)",
-      rohtakBranch: "रोहतक",
-      whatsappCta: "WhatsApp पर ऑर्डर पूछें ↗",
-      whatsappMsg: "नमस्ते दादा लाई, मुझे ऑर्डर करना है।",
-      socialHeading: "सोशल मीडिया पर जुड़ें"
+      subtitle: "प्रोडक्ट का नाम चुनें — नीचे दिए गए सभी नंबर, मैप और सोशल लिंक पोर्टफोलियो डेमो प्लेसहोल्डर हैं।",
+      branch1: "उत्तरी शाखा (डेमो)",
+      branch2: "दक्षिणी शाखा (डेमो)",
+      whatsappCta: "WhatsApp डेमो प्रीव्यू ↗",
+      whatsappMsg: "नमस्ते चौपाल खाट घर, मुझे प्रोडक्ट के बारे में जानना है।",
+      socialHeading: "डेमो सोशल लिंक",
+      igHandle: "@chaupalkhat.demo",
+      fbLabel: "Chaupal Khat Demo",
+      ytHandle: "@ChaupalKhatDemo"
     },
     footer: {
-      brand: "दादा लाई",
+      brand: "चौपाल खाट घर",
       tagline: "परंपरा और मजबूती",
-      locations: "डाटा (हिसार) · रोहतक",
-      copyright: (year: number) => `© ${year} Dada Laai. सभी अधिकार सुरक्षित।`
+      locations: "उत्तरी शाखा · दक्षिणी शाखा (डेमो शोकेस)",
+      copyright: (year: number) => `© ${year} Chaupal Khat Ghar · Portfolio Showcase Concept.`
     },
     detail: {
       back: "← सभी प्रोडक्ट",
@@ -202,22 +215,22 @@ export const uiCopy = {
       warranty: "वारंटी",
       askOnPhone: "फोन पर पूछें",
       whatsappCta: "इस प्रोडक्ट के लिए WhatsApp करें ↗",
-      callCta: "डाटा (हिसार) · 99923-42590",
-      callRohtakCta: "रोहतक · 83978-19191",
+      callCta: "उत्तरी शाखा · 98000-00001",
+      callBranch2Cta: "दक्षिणी शाखा · 98000-00002",
       shareBtn: "लिंक शेयर / कॉपी करें",
       copiedBtn: "लिंक कॉपी हो गया ✓",
       galleryAria: "प्रोडक्ट फोटो चुनें",
       relatedEyebrow: "और विकल्प देखें",
       relatedHeading: "अन्य प्रोडक्ट भी देखें",
       cityLabel: "आपका गांव / शहर (वैकल्पिक)",
-      cityPlaceholder: "जैसे: हिसार, रोहतक, हांसी...",
+      cityPlaceholder: "जैसे: जयपुर, करनाल, लखनऊ...",
       whatsappMsg: (name: string, city?: string) => {
         const cleanCity = city?.trim();
         return cleanCity
-          ? `नमस्ते दादा लाई, मुझे "${name}" की कीमत और उपलब्धता जाननी है। शहर/गांव: ${cleanCity}`
-          : `नमस्ते दादा लाई, मुझे "${name}" की कीमत और उपलब्धता जाननी है।`;
+          ? `नमस्ते चौपाल खाट घर, मुझे "${name}" की जानकारी चाहिए। शहर/गांव: ${cleanCity}`
+          : `नमस्ते चौपाल खाट घर, मुझे "${name}" की जानकारी चाहिए।`;
       },
-      disclaimer: "कीमत, स्टॉक, स्पेसिफिकेशन, वारंटी और डिलीवरी की पुष्टि ऑर्डर से पहले विक्रेता से करें।"
+      disclaimer: "नोट: यह एक पोर्टफोलियो डेमो है। यहाँ दी गई कीमतें, नंबर और स्पेसिफिकेशन केवल सैंपल हैं।"
     },
     notFound: {
       heading: "प्रोडक्ट नहीं मिला",
@@ -229,7 +242,7 @@ export const uiCopy = {
       triggerAria: "प्रोडक्ट सहायक और बोलकर खोज खोलें",
       callout: "सही मॉडल ढूंढें · यहाँ बोलकर पूछें!",
       dismissCallout: "सूचना हटाएं",
-      title: "दादा लाई सहायक",
+      title: "चौपाल सहायक",
       subtitle: "बोलकर या लिखकर सही प्रोडक्ट ढूंढें",
       closeAria: "सहायक बंद करें",
       voiceOn: "आवाज़ चालू",
@@ -245,22 +258,22 @@ export const uiCopy = {
       sendAria: "भेजें",
       viewDetails: "विवरण देखें",
       whatsappBtn: "WhatsApp ↗",
-      welcome: "नमस्ते जी! मैं दादा लाई का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा, लड्डू गोपाल जी के झूले या शोरूम लोकेशन के बारे में लिखकर या माइक दबाकर पूछ सकते हैं।",
-      welcomeSpeech: "नमस्ते जी! मैं दादा लाई का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा या लड्डू गोपाल जी के झूले के बारे में बोलकर या लिखकर पूछ सकते हैं।",
+      welcome: "नमस्ते जी! मैं चौपाल खाट घर का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा, सजावटी झूले या डेमो लोकेशन के बारे में लिखकर या माइक दबाकर पूछ सकते हैं।",
+      welcomeSpeech: "नमस्ते जी! मैं चौपाल खाट घर का प्रोडक्ट सहायक हूँ। आप पलंग, खाट, खटोला, पीढ़ा या सजावटी झूले के बारे में बोलकर या लिखकर पूछ सकते हैं।",
       quickChips: [
         "स्पेशल पलंग दिखाओ",
         "हल्की खाट या खटोला",
-        "लड्डू गोपाल जी का झूला",
+        "सजावटी व झूला",
         "शोरूम लोकेशन और नंबर"
       ]
     }
   },
   en: {
     skipLink: "Skip to main content",
-    brandMark: "Dada",
-    brandName: "Dada Laai",
+    brandMark: "Chaupal",
+    brandName: "Chaupal Khat Ghar",
     brandTagline: "Tradition & Strength",
-    brandAria: "Dada Laai home",
+    brandAria: "Chaupal Khat Ghar home",
     nav: {
       home: "Home",
       collections: "Collections",
@@ -270,29 +283,29 @@ export const uiCopy = {
     },
     headerCtaShort: "WhatsApp",
     headerCtaTail: " Chat",
-    headerWhatsappMsg: "Hello Dada Laai, I would like information about your products.",
+    headerWhatsappMsg: "Hello Chaupal Khat Ghar, I would like information about your demo products.",
     floatingWhatsappAria: "Contact on WhatsApp",
-    floatingWhatsappMsg: "Hello Dada Laai, I need some information.",
+    floatingWhatsappMsg: "Hello Chaupal Khat Ghar, I need some information.",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     langGroupAria: "Select language",
     langShortHi: "हिं",
     langFullHi: "हिंदी",
     langEn: "EN",
-    callShort: "Data: 99923-42590",
-    callRohtakShort: "Rohtak: 83978-19191",
+    callShort: "North: 98000-00001",
+    callBranch2Short: "South: 98000-00002",
     askWhatsapp: "Ask on WhatsApp ↗",
     hero: {
-      kicker: "Village roots, modern craftsmanship",
-      titleLine1: "Strength from Dada's era,",
-      titleLine2: "style for today's home.",
-      subtitle: "Special palangs, khats, khatolas, pidas, and Laddu Gopal Ji cradles & khatolas — pick a model and talk to us directly.",
+      kicker: "Village roots, modern craft",
+      titleLine1: "Traditional strength,",
+      titleLine2: "crafted for today's home.",
+      subtitle: "Special palangs, khats, khatolas, pidas, and handcrafted decorative swings — pick a model and explore full details.",
       primaryCta: "Explore Collection",
       secondaryCta: "Talk to Us",
-      secondaryWhatsappMsg: "Hello Dada Laai, I would like details about your products.",
-      trust: "Current pricing, availability and order help over phone",
-      imageAlt: "Dada Laai special palang and khat collection",
-      stampTitle: "Dada Laai",
+      secondaryWhatsappMsg: "Hello Chaupal Khat Ghar, I would like details about your products.",
+      trust: "Clear dimensions, weights, and instant enquiry flow (demo)",
+      imageAlt: "Chaupal Khat Ghar special palang and khat collection",
+      stampTitle: "Chaupal",
       stampSub: "Strength & Trust",
       captionTitle: "Pride of Home",
       captionSub: "Crafted to your taste",
@@ -307,25 +320,25 @@ export const uiCopy = {
     quickStrip: [
       { num: "01", label: "Special Palang", category: "स्पेशल पलंग" },
       { num: "02", label: "Khat & Khatola", category: "खाट और खटोला" },
-      { num: "03", label: "Laddu Gopal Ji", category: "लड्डू गोपाल जी" },
+      { num: "03", label: "Mini & Jhula", category: "सजावटी व झूला" },
       { num: "04", label: "Pida", category: "पीढ़ा" }
     ],
     intro: {
-      symbol: "Dada Laai",
+      symbol: "Chaupal",
       eyebrow: "Ram Ram Ji 🙏",
-      heading: "Welcome to Dada Laai",
-      body: "Traditional style paired with everyday durability. Browse furniture models suited to your needs and reach out directly to our team for verified details."
+      heading: "Welcome to Chaupal Khat Ghar",
+      body: "Traditional style paired with everyday durability. Browse handcrafted furniture models in Hindi or English and try the voice assistant or showroom finder."
     },
     featured: {
       eyebrow: "Popular Picks",
-      heading: "Featured Dada Laai Products",
-      subtitle: "Selected customer-favourite models — open any item for full details.",
+      heading: "Featured Collection",
+      subtitle: "Selected showcase models — open any item for full details.",
       link: "View all products ↗"
     },
     catalog: {
-      eyebrow: "Dada Laai Collection",
+      eyebrow: "Our Collection",
       heading: "Browse Our Collection",
-      subtitle: "Dimensions, weight, and material details for every model in one place.",
+      subtitle: "Sample pricing, dimensions, weight, and material details in one place.",
       searchPlaceholder: "Search products...",
       searchAria: "Search products",
       searchClearAria: "Clear search",
@@ -341,58 +354,61 @@ export const uiCopy = {
       liveCount: (count: number) => `Showing ${count} products`,
       emptyMessage: "No products matched your search. Try another category or keyword.",
       resetButton: "Show all products",
-      note: "Note: Size and weight details match each product photo. Confirm current pricing, colour options, and delivery over phone or WhatsApp before ordering."
+      note: "Note: This is a generic portfolio showcase. All prices, phone numbers, branches, and social links shown here are sample placeholder data."
     },
     card: {
       askPrice: "Ask for Price",
       enquire: "Enquire ↗",
       whatsappAria: (name: string) => `Ask about ${name} on WhatsApp`,
-      whatsappMsg: (name: string) => `Hello Dada Laai, I would like details about "${name}".`
+      whatsappMsg: (name: string) => `Hello Chaupal Khat Ghar, I would like details about "${name}".`
     },
     why: {
-      eyebrow: "Why Choose Dada Laai?",
+      eyebrow: "Design Highlights",
       headingLine1: "Get complete clarity",
       headingLine2: "before you buy.",
-      subtitle: "We want you to choose the right model, size, and budget — so you can speak with us directly about any item.",
+      subtitle: "Built as a mobile-first bilingual storefront concept designed around clarity, voice accessibility, and direct enquiry.",
       points: [
-        { num: "01", title: "Clear Model Details", body: "View material, weight, and size specifications at a glance." },
-        { num: "02", title: "Direct Conversation", body: "Ask questions directly on phone or WhatsApp." },
-        { num: "03", title: "Verify Before Ordering", body: "Confirm pricing, warranty, and delivery details upfront." }
+        { num: "01", title: "Searchable Specifications", body: "Filter by category, material, size, or weight in seconds." },
+        { num: "02", title: "Voice & Chat Assistant", body: "Speak or type in Hindi or English and hear spoken replies." },
+        { num: "03", title: "Cross-Device Responsive", body: "Clean layout tuned for budget phones, tablets, and desktops." }
       ]
     },
     locations: {
-      eyebrow: "Our Locations",
-      heading: "Find Your Nearest Dada Laai Showroom",
-      subtitle: "Tap either map card to open exact Google Maps location or turn-by-turn directions.",
+      eyebrow: "Demo Locations",
+      heading: "Find Nearest Showroom (Demo)",
+      subtitle: "Tap either sample map card to open directions or test the GPS distance detector.",
       detectBtn: "Detect Nearest Showroom",
       detectingBtn: "Detecting your location...",
       nearestBadge: "Nearest",
       distanceAway: (km: number) => `~${km} km away`,
-      detectedMsg: (name: string, km: number) => `Closest showroom to you: ${name} (~${km} km away).`,
-      errorDenied: "Location access was denied — choose either showroom map below.",
-      errorUnavailable: "Could not detect location on this device/browser — choose a showroom below.",
+      detectedMsg: (name: string, km: number) => `Closest demo showroom to you: ${name} (~${km} km away).`,
+      errorDenied: "Location access was denied — choose either sample showroom map below.",
+      errorUnavailable: "Could not detect location on this device/browser — choose a sample showroom below.",
       openMaps: "Open in Google Maps ↗",
       directions: "Directions ↗",
-      reviewTitle: "Already visited us? Review Dada Laai on Google",
-      reviewSubtitle: "Share your feedback for your nearest showroom.",
-      reviewDataBtn: "Review Data (Hisar) ↗",
-      reviewRohtakBtn: "Review Rohtak ↗"
+      reviewTitle: "Customer Review Prompt (Demo)",
+      reviewSubtitle: "In production, these buttons open the business's verified map review links.",
+      reviewBranch1Btn: "North Branch Map ↗",
+      reviewBranch2Btn: "South Branch Map ↗"
     },
     contact: {
-      eyebrow: "Contact Us",
+      eyebrow: "Demo Contact",
       heading: "Which model caught your eye?",
-      subtitle: "Tell us the product name — we will help you with full details.",
-      dataBranch: "Data (Hisar)",
-      rohtakBranch: "Rohtak",
-      whatsappCta: "Enquire on WhatsApp ↗",
-      whatsappMsg: "Hello Dada Laai, I would like to place an order.",
-      socialHeading: "Follow us on social"
+      subtitle: "All phone numbers, maps, and social handles below are fictional sample placeholders for demonstration.",
+      branch1: "North Branch (Demo)",
+      branch2: "South Branch (Demo)",
+      whatsappCta: "Preview WhatsApp Enquiry ↗",
+      whatsappMsg: "Hello Chaupal Khat Ghar, I would like to enquire about a product.",
+      socialHeading: "Demo social links",
+      igHandle: "@chaupalkhat.demo",
+      fbLabel: "Chaupal Khat Demo",
+      ytHandle: "@ChaupalKhatDemo"
     },
     footer: {
-      brand: "Dada Laai",
+      brand: "Chaupal Khat Ghar",
       tagline: "Tradition & Strength",
-      locations: "Data (Hisar) · Rohtak",
-      copyright: (year: number) => `© ${year} Dada Laai. All rights reserved.`
+      locations: "North Branch · South Branch (Demo Showcase)",
+      copyright: (year: number) => `© ${year} Chaupal Khat Ghar · Portfolio Showcase Concept.`
     },
     detail: {
       back: "← All Products",
@@ -402,22 +418,22 @@ export const uiCopy = {
       warranty: "Warranty",
       askOnPhone: "Ask over phone",
       whatsappCta: "Enquire for this Product on WhatsApp ↗",
-      callCta: "Data (Hisar) · 99923-42590",
-      callRohtakCta: "Rohtak · 83978-19191",
+      callCta: "North · 98000-00001",
+      callBranch2Cta: "South · 98000-00002",
       shareBtn: "Share / Copy Link",
       copiedBtn: "Link Copied ✓",
       galleryAria: "Select product image",
       relatedEyebrow: "Explore More",
       relatedHeading: "More Products to Explore",
       cityLabel: "Your village / city (optional)",
-      cityPlaceholder: "e.g., Hisar, Rohtak, Hansi...",
+      cityPlaceholder: "e.g., Model Town, Jaipur, Karnal...",
       whatsappMsg: (name: string, city?: string) => {
         const cleanCity = city?.trim();
         return cleanCity
-          ? `Hello Dada Laai, I want to enquire about price and availability for "${name}". Village/City: ${cleanCity}`
-          : `Hello Dada Laai, I want to enquire about price and availability for "${name}".`;
+          ? `Hello Chaupal Khat Ghar, I want to enquire about "${name}". Village/City: ${cleanCity}`
+          : `Hello Chaupal Khat Ghar, I want to enquire about "${name}".`;
       },
-      disclaimer: "Confirm price, stock, specifications, warranty, and delivery terms with the seller before ordering."
+      disclaimer: "Note: Portfolio demonstration data — prices, warranty labels, and phone numbers are sample placeholders."
     },
     notFound: {
       heading: "Product Not Found",
@@ -429,7 +445,7 @@ export const uiCopy = {
       triggerAria: "Open voice and product assistant",
       callout: "Find a model · Tap to speak!",
       dismissCallout: "Dismiss hint",
-      title: "Dada Laai Assistant",
+      title: "Chaupal Assistant",
       subtitle: "Ask by voice or text to find products",
       closeAria: "Close assistant",
       voiceOn: "Voice On",
@@ -445,12 +461,12 @@ export const uiCopy = {
       sendAria: "Send",
       viewDetails: "View Details",
       whatsappBtn: "WhatsApp ↗",
-      welcome: "Namaste! I am the Dada Laai product assistant. Ask by voice or text about palangs, khats, khatolas, pidas, Laddu Gopal Ji items, or showroom locations.",
-      welcomeSpeech: "Namaste! I am the Dada Laai product assistant. Ask by voice or text about our beds, khats, khatolas, or showroom locations.",
+      welcome: "Namaste! I am the Chaupal Khat Ghar product assistant. Ask by voice or text about palangs, khats, khatolas, pidas, decorative jhulas, or demo locations.",
+      welcomeSpeech: "Namaste! I am the Chaupal Khat Ghar product assistant. Ask by voice or text about our beds, khats, khatolas, or demo showroom locations.",
       quickChips: [
         "Show Special Palangs",
         "Lightweight Khat or Khatola",
-        "Laddu Gopal Ji items",
+        "Mini & Jhula items",
         "Showroom locations & phone"
       ]
     }

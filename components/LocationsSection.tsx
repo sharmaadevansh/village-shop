@@ -184,10 +184,10 @@ export default function LocationsSection() {
         </div>
         <div className="review-banner-actions">
           <a href={SHOWROOM_LOCATIONS[0].mapUrl} target="_blank" rel="noreferrer">
-            {t.locations.reviewDataBtn}
+            {t.locations.reviewBranch1Btn}
           </a>
           <a href={SHOWROOM_LOCATIONS[1].mapUrl} target="_blank" rel="noreferrer">
-            {t.locations.reviewRohtakBtn}
+            {t.locations.reviewBranch2Btn}
           </a>
         </div>
       </div>

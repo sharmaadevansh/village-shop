@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { useLanguage } from "@/components/LanguageProvider";
+import { DEMO_CONTACT, buildWhatsAppHref } from "@/data/translations";
 
 type SectionKey = "home" | "about" | "collections" | "locations" | "contact";
 
@@ -25,7 +26,7 @@ export default function Header() {
     { key: "contact", href: "/#contact", label: t.nav.contact }
   ];
 
-  const whatsappHref = `https://wa.me/919992342590?text=${encodeURIComponent(t.headerWhatsappMsg)}`;
+  const whatsappHref = buildWhatsAppHref(t.headerWhatsappMsg);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -117,9 +118,9 @@ export default function Header() {
         </nav>
 
         <div className="header-controls">
-          <a className="header-phone" href="tel:+919992342590" aria-label={t.callShort}>
+          <a className="header-phone" href={DEMO_CONTACT.primaryTel} aria-label={t.callShort}>
             <PhoneIcon />
-            <span>99923-42590</span>
+            <span>{DEMO_CONTACT.primaryDisplay}</span>
           </a>
 
           <a className="header-cta" href={whatsappHref} target="_blank" rel="noreferrer">
@@ -192,13 +193,13 @@ export default function Header() {
             ))}
           </div>
           <div className="mobile-nav-actions">
-            <a href="tel:+919992342590" onClick={() => setMenuOpen(false)}>
+            <a href={DEMO_CONTACT.primaryTel} onClick={() => setMenuOpen(false)}>
               <PhoneIcon />
               <span>{t.callShort}</span>
             </a>
-            <a href="tel:+918397819191" onClick={() => setMenuOpen(false)}>
+            <a href={DEMO_CONTACT.secondaryTel} onClick={() => setMenuOpen(false)}>
               <PhoneIcon />
-              <span>{t.callRohtakShort}</span>
+              <span>{t.callBranch2Short}</span>
             </a>
             <a className="mobile-nav-wa" href={whatsappHref} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
               <WhatsAppIcon size={16} />

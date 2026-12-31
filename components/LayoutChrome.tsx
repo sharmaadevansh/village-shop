@@ -3,6 +3,7 @@
 import { WhatsAppIcon } from "@/components/Icons";
 import { useLanguage } from "@/components/LanguageProvider";
 import ProductAssistant from "@/components/ProductAssistant";
+import { buildWhatsAppHref } from "@/data/translations";
 
 export function SkipLink() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export function SkipLink() {
 
 export function FloatingWhatsApp() {
   const { t } = useLanguage();
-  const href = `https://wa.me/919992342590?text=${encodeURIComponent(t.floatingWhatsappMsg)}`;
+  const href = buildWhatsAppHref(t.floatingWhatsappMsg);
 
   return (
     <div className="floating-dock">

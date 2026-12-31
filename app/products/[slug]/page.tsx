@@ -19,7 +19,7 @@ export async function generateMetadata({
   }
 
   const priceText = product.price !== undefined ? ` — ${formatPrice(product.price)}` : "";
-  const title = `${product.name}${priceText} | दादा लाई`;
+  const title = `${product.name}${priceText} | चौपाल खाट घर`;
   const details = [product.material, product.size, product.weight].filter(Boolean).join(" · ");
   const description = details ? `${product.description} (${details})` : product.description;
 

@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Product, formatPrice, getLocalizedProduct } from "@/data/products";
 import { useLanguage } from "@/components/LanguageProvider";
+import { buildWhatsAppHref } from "@/data/translations";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
   const localized = getLocalizedProduct(product, lang);
-  const message = encodeURIComponent(t.card.whatsappMsg(localized.name));
+  const whatsappHref = buildWhatsAppHref(t.card.whatsappMsg(localized.name));
   const priceText = product.price !== undefined ? formatPrice(product.price) : t.card.askPrice;
 
   return (
@@ -34,7 +35,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <strong>{priceText}</strong>
           <a
             className="small-whatsapp"
-            href={`https://wa.me/919992342590?text=${message}`}
+            href={whatsappHref}
             target="_blank"
             rel="noreferrer"
             aria-label={t.card.whatsappAria(localized.name)}

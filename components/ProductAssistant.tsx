@@ -14,7 +14,7 @@ import {
 import { useLanguage } from "@/components/LanguageProvider";
 import { AssistantResponse, buildAssistantReply } from "@/data/assistant";
 import { Product, formatPrice, getLocalizedProduct } from "@/data/products";
-import { SHOWROOM_LOCATIONS } from "@/data/translations";
+import { SHOWROOM_LOCATIONS, buildWhatsAppHref } from "@/data/translations";
 
 type ChatMessage = {
   id: string;
@@ -332,7 +332,7 @@ export default function ProductAssistant() {
                   <div className="assistant-products">
                     {msg.products.map((product) => {
                       const loc = getLocalizedProduct(product, lang);
-                      const waMsg = encodeURIComponent(t.card.whatsappMsg(loc.name));
+                      const waHref = buildWhatsAppHref(t.card.whatsappMsg(loc.name));
                       const prodSpeechId = `${msg.id}-${product.slug}`;
                       const prodSpeech =
                         lang === "en"
@@ -367,7 +367,7 @@ export default function ProductAssistant() {
                                 {t.assistant.viewDetails}
                               </Link>
                               <a
-                                href={`https://wa.me/919992342590?text=${waMsg}`}
+                                href={waHref}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="assistant-wa-link"

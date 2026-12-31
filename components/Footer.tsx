@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
-import { SOCIAL_LINKS } from "@/data/translations";
+import { DEMO_CONTACT, SOCIAL_LINKS } from "@/data/translations";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -20,8 +20,8 @@ export default function Footer() {
         </div>
         <p>{t.footer.locations}</p>
         <div className="footer-links">
-          <a href="tel:+919992342590">99923-42590</a>
-          <a href="tel:+918397819191">83978-19191</a>
+          <a href={DEMO_CONTACT.primaryTel}>{DEMO_CONTACT.primaryDisplay}</a>
+          <a href={DEMO_CONTACT.secondaryTel}>{DEMO_CONTACT.secondaryDisplay}</a>
           <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
           <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
           <a href={SOCIAL_LINKS.youtube} target="_blank" rel="noreferrer">YouTube ↗</a>

@@ -14,6 +14,7 @@ import {
   products
 } from "@/data/products";
 import { useLanguage } from "@/components/LanguageProvider";
+import { DEMO_CONTACT, buildWhatsAppHref } from "@/data/translations";
 
 export default function ProductDetailContent({ product }: { product: Product }) {
   const { lang, t } = useLanguage();
@@ -36,7 +37,7 @@ export default function ProductDetailContent({ product }: { product: Product }) 
   }, [product.slug]);
 
   useEffect(() => {
-    document.title = lang === "en" ? `${localized.name} | Dada Laai` : `${localized.name} | दादा लाई`;
+    document.title = lang === "en" ? `${localized.name} | Chaupal Khat Ghar` : `${localized.name} | चौपाल खाट घर`;
   }, [lang, localized.name]);
 
   const priceLabel = product.price !== undefined ? formatPrice(product.price) : t.card.askPrice;
@@ -64,7 +65,7 @@ export default function ProductDetailContent({ product }: { product: Product }) 
     }
   };
 
-  const message = encodeURIComponent(t.detail.whatsappMsg(localized.name, city));
+  const whatsappHref = buildWhatsAppHref(t.detail.whatsappMsg(localized.name, city));
   const activeImage = gallery[selectedImg] ?? product.image;
 
   return (
@@ -126,15 +127,15 @@ export default function ProductDetailContent({ product }: { product: Product }) 
                   placeholder={t.detail.cityPlaceholder}
                 />
               </label>
-              <a className="button-primary detail-cta" href={`https://wa.me/919992342590?text=${message}`} target="_blank" rel="noreferrer">
+              <a className="button-primary detail-cta" href={whatsappHref} target="_blank" rel="noreferrer">
                 {t.detail.whatsappCta}
               </a>
               <div className="detail-call-row">
-                <a className="button-secondary" href="tel:+919992342590">
+                <a className="button-secondary" href={DEMO_CONTACT.primaryTel}>
                   <PhoneIcon /> {t.detail.callCta}
                 </a>
-                <a className="button-secondary" href="tel:+918397819191">
-                  <PhoneIcon /> {t.detail.callRohtakCta}
+                <a className="button-secondary" href={DEMO_CONTACT.secondaryTel}>
+                  <PhoneIcon /> {t.detail.callBranch2Cta}
                 </a>
               </div>
               <button type="button" className="share-btn" onClick={handleShare}>

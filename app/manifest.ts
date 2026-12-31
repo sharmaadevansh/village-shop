@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "दादा लाई | Dada Laai",
-    short_name: "दादा लाई",
-    description: "दादा लाई के स्पेशल पलंग, खाट, खटोले, पीढ़े और लड्डू गोपाल जी के झूले-खटोले।",
+    name: "चौपाल खाट घर | Chaupal Khat Ghar",
+    short_name: "चौपाल खाट",
+    description: "स्पेशल पलंग, खाट, खटोले, पीढ़े और सजावटी झूले का द्विभाषी पोर्टफोलियो शोकेस डेमो।",
     start_url: "/",
     display: "standalone",
     background_color: "#faf3e4",
@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         src: "/logo.png",
-        sizes: "471x471",
+        sizes: "512x512",
         type: "image/png"
       }
     ]

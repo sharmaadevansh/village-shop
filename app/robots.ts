@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DEMO_DOMAIN } from "@/data/translations";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/"
     },
-    sitemap: "https://www.dadalaai.com/sitemap.xml"
+    sitemap: `${DEMO_DOMAIN}/sitemap.xml`
   };
 }

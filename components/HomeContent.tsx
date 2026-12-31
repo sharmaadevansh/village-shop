@@ -11,7 +11,7 @@ import LocationsSection from "@/components/LocationsSection";
 import ProductCard from "@/components/ProductCard";
 import { useLanguage } from "@/components/LanguageProvider";
 import { products } from "@/data/products";
-import { SITE_TITLES, SOCIAL_LINKS } from "@/data/translations";
+import { DEMO_CONTACT, SITE_TITLES, SOCIAL_LINKS, buildWhatsAppHref } from "@/data/translations";
 
 const featured = products.filter((p) => p.featured).slice(0, 4);
 
@@ -44,7 +44,7 @@ export default function HomeContent() {
               <Link className="button-primary" href="#collections">{t.hero.primaryCta} <span>↓</span></Link>
               <a
                 className="button-secondary"
-                href={`https://wa.me/919992342590?text=${encodeURIComponent(t.hero.secondaryWhatsappMsg)}`}
+                href={buildWhatsAppHref(t.hero.secondaryWhatsappMsg)}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -135,24 +135,24 @@ export default function HomeContent() {
           </div>
           <div className="contact-actions">
             <div className="contact-branches">
-              <a className="contact-branch-btn" href="tel:+919992342590">
+              <a className="contact-branch-btn" href={DEMO_CONTACT.primaryTel}>
                 <PhoneIcon />
                 <span>
-                  <small>{t.contact.dataBranch}</small>
-                  <b>99923-42590</b>
+                  <small>{t.contact.branch1}</small>
+                  <b>{DEMO_CONTACT.primaryDisplay}</b>
                 </span>
               </a>
-              <a className="contact-branch-btn" href="tel:+918397819191">
+              <a className="contact-branch-btn" href={DEMO_CONTACT.secondaryTel}>
                 <PhoneIcon />
                 <span>
-                  <small>{t.contact.rohtakBranch}</small>
-                  <b>83978-19191</b>
+                  <small>{t.contact.branch2}</small>
+                  <b>{DEMO_CONTACT.secondaryDisplay}</b>
                 </span>
               </a>
             </div>
             <a
               className="contact-wa-btn"
-              href={`https://wa.me/919992342590?text=${encodeURIComponent(t.contact.whatsappMsg)}`}
+              href={buildWhatsAppHref(t.contact.whatsappMsg)}
               target="_blank"
               rel="noreferrer"
             >
@@ -166,21 +166,21 @@ export default function HomeContent() {
                 <InstagramIcon />
                 <span>
                   <b>Instagram</b>
-                  <small>@dadalaai</small>
+                  <small>{t.contact.igHandle}</small>
                 </span>
               </a>
               <a className="contact-social-btn" href={SOCIAL_LINKS.facebook} target="_blank" rel="noreferrer">
                 <FacebookIcon />
                 <span>
                   <b>Facebook</b>
-                  <small>Dada Laai</small>
+                  <small>{t.contact.fbLabel}</small>
                 </span>
               </a>
               <a className="contact-social-btn" href={SOCIAL_LINKS.youtube} target="_blank" rel="noreferrer">
                 <YouTubeIcon />
                 <span>
                   <b>YouTube</b>
-                  <small>@DadaLaaiofficial</small>
+                  <small>{t.contact.ytHandle}</small>
                 </span>
               </a>
             </div>

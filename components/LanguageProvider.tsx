@@ -10,7 +10,7 @@ type LanguageContextValue = {
   t: (typeof uiCopy)["hi"] | (typeof uiCopy)["en"];
 };
 
-const STORAGE_KEY = "dada-laai-lang";
+const STORAGE_KEY = "chaupal-khat-lang";
 
 const LanguageContext = createContext<LanguageContextValue>({
   lang: "hi",
